@@ -1,4 +1,4 @@
--- plugins через vim.pack
+-- Плагіни через vim.pack
 vim.pack.add {
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/mason-org/mason.nvim" },
@@ -14,7 +14,7 @@ vim.pack.add {
 require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
-    ensure_installed = { "lua_ls", "stylua" }
+    ensure_installed = { "lua_ls", "stylua" },
 })
 
 -- CMP і Snippets
@@ -60,14 +60,11 @@ cmp.setup({
     }),
 })
 
--- Lua LSP
-local cmp_nvim_lsp = require("cmp_nvim_lsp")
+-- LSP (новий API Neovim 0.11+)
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
--- LSP
-local lspconfig = require("lspconfig")
-local cmp_nvim_lsp = require("cmp_nvim_lsp")
-
-lspconfig.lua_ls.setup({
+vim.lsp.config["lua_ls"] = {
+    cmd = { "lua-language-server" },
     settings = {
         Lua = {
             runtime = { version = "LuaJIT" },
@@ -76,5 +73,7 @@ lspconfig.lua_ls.setup({
             telemetry = { enable = false },
         },
     },
-    capabilities = cmp_nvim_lsp.default_capabilities(),
-})
+    capabilities = capabilities,
+}
+
+vim.lsp.enable("lua_ls")
