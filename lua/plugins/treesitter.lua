@@ -4,7 +4,7 @@ vim.pack.add({
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects' },
 })
 
-require("nvim-treesitter.configs").setup {
+require("nvim-treesitter.config").setup {
     ensure_installed = { "lua", "rust", "c_sharp", "cpp", "javascript", "go" },
     auto_install = true,
 

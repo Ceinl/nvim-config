@@ -14,7 +14,7 @@ vim.pack.add {
 require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
-    ensure_installed = { "lua_ls", "stylua" },
+    ensure_installed = { "lua_ls", "stylua", "gopls" },
 })
 
 -- CMP і Snippets
@@ -77,3 +77,18 @@ vim.lsp.config["lua_ls"] = {
 }
 
 vim.lsp.enable("lua_ls")
+
+vim.lsp.config["gopls"] = {
+    cmd = { "gopls" },
+    settings = {
+        gopls = {
+            analyses = {
+                unusedparams = true,
+            },
+            staticcheck = true,
+        },
+    },
+    capabilities = capabilities,
+}
+
+vim.lsp.enable("gopls")

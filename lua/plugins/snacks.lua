@@ -3,6 +3,9 @@ vim.pack.add{
 }
 
 require('snacks').setup{
+  input = {},
+  picker = {},
+  terminal = {},
   dashboard = {
     enabled = true,
     sections = {

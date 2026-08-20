@@ -19,7 +19,7 @@ telescope.setup({
 telescope.load_extension('fzf')
 
 vim.keymap.set("n", "<leader>fd", function()
-    require('telescope.builtin').find_files({ hidden = true })
+    require('telescope.builtin').find_files({ hidden = false})
 end)
 
 pcall(function()
